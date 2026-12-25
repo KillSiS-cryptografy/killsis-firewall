@@ -1,0 +1,107 @@
+{
+  "allowed_tcp": [
+    22,
+    80,
+    443
+  ],
+  "allowed_udp": [
+    53
+  ],
+  "backend": "auto",
+  "ban": {
+    "base_minutes": 15,
+    "max_minutes": 10080,
+    "multiplier": 4,
+    "state_file": "bans.json"
+  },
+  "blocked_networks": [],
+  "bogon_networks": [
+    "0.0.0.0/8",
+    "10.0.0.0/8",
+    "100.64.0.0/10",
+    "127.0.0.0/8",
+    "169.254.0.0/16",
+    "172.16.0.0/12",
+    "192.0.0.0/24",
+    "192.0.2.0/24",
+    "198.51.100.0/24",
+    "203.0.113.0/24",
+    "224.0.0.0/4",
+    "240.0.0.0/4",
+    "::1/128",
+    "fc00::/7",
+    "fe80::/10"
+  ],
+  "drop_bogons": true,
+  "dry_run": true,
+  "external_interface": "eth0",
+  "icmp": {
+    "echo_rate_per_minute": 60
+  },
+  "logging": {
+    "enabled": true,
+    "prefix": "killsis-drop: ",
+    "rate_per_minute": 5
+  },
+  "policies": {
+    "forward": "drop",
+    "input": "drop",
+    "output": "accept"
+  },
+  "port_scan": {
+    "enabled": true,
+    "max_new_per_minute": 30,
+    "track_timeout_seconds": 60
+  },
+  "rate_limits": [
+    {
+      "per_minute": 300,
+      "port": 80,
+      "proto": "tcp"
+    },
+    {
+      "per_minute": 300,
+      "port": 443,
+      "proto": "tcp"
+    }
+  ],
+  "services": [
+    {
+      "port": 51820,
+      "proto": "udp"
+    },
+    {
+      "port": 3306,
+      "proto": "tcp",
+      "source": "192.168.1.0/24"
+    }
+  ],
+  "ssh": {
+    "max_new_per_minute": 4,
+    "port": 22
+  },
+  "syn_flood": {
+    "burst": 50,
+    "rate_per_second": 25
+  },
+  "trusted_networks": [
+    "192.168.1.0/24"
+  ],
+  "watch": {
+    "log_file": "/var/log/auth.log",
+    "patterns": [
+      {
+        "name": "ssh-auth-failure",
+        "regex": "Failed password for .* from (?P<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)",
+        "threshold": 5,
+        "window_seconds": 300
+      },
+      {
+        "name": "ssh-invalid-user",
+        "regex": "Invalid user .* from (?P<ip>\\d+\\.\\d+\\.\\d+\\.\\d+)",
+        "threshold": 3,
+        "window_seconds": 300
+      }
+    ]
+  }
+}
